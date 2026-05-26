@@ -8,8 +8,7 @@ function App() {
   const [username, setUsername] = useState('')
   const [startDate, setStartDate] = useState('')
   const [endDate, setEndDate] = useState('')
-  const [submitted, setSubmitted] = useState(false)
-  const [getTweets, {isLoading,isFetching}] = useLazyGetTweetsQuery()
+  const [getTweets, {isFetching}] = useLazyGetTweetsQuery()
   const [tweets, setTweets] = useState<TweetData[] | null>(null)
   const [isDisabled, setIsDisabled] = useState(true)
   const [isDisabledClear, setIsDisabledClear] = useState(true)
@@ -44,7 +43,6 @@ function App() {
       return
     }
 
-    setSubmitted(true)
     setError([])
     const response = await getTweets({ userName: username, startDate, endDate }, true)
     console.log(response)
@@ -117,7 +115,6 @@ function App() {
     setUsername('')
     setStartDate('')
     setEndDate('')
-    setSubmitted(false)
   }
 
   return (
