@@ -1,5 +1,4 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-const token = "AAAAAAAAAAAAAAAAAAAAAM9c9gEAAAAAOmb%2B50WJDESaSmKTrNFUGN3sAXw%3DrPZwUL0km5dT2nQA8pNPrKQyfrZOVB14KJZaKNhrYE2TKEQ1v7"
 export const tweetApi = createApi({
   reducerPath: "apiTweet",
   baseQuery: fetchBaseQuery({
@@ -24,20 +23,10 @@ export const tweetApi = createApi({
       
     }),
 
-    GetUserId: builder.query({
-      query: ({userName }) => ({
-        url: `twitter/user/${userName}`,
-        method: "GET",
-        headers: {
-          Authorization: `Bearer ${token}`
-        }
-        
-      })
-      
-    })
+   
 
 
 
   }),
 });
-export const { useGetTweetsQuery, useLazyGetTweetsQuery, useGetUserIdQuery, useLazyGetUserIdQuery } = tweetApi;
+export const { useGetTweetsQuery, useLazyGetTweetsQuery} = tweetApi;

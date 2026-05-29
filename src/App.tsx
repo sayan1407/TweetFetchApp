@@ -124,6 +124,7 @@ function App() {
       <div className="header">
         <h1>Tweet Fetch</h1>
         <p className="subtitle">Search tweets by username and date range</p>
+        <p className="subtitle">Please note: latest 5 tweets will be fetched based on the specified date range. Make sure to choose specific date ranges</p>
       </div>
 
       <form className="search-form" onSubmit={handleSubmit}>
